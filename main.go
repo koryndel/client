@@ -75,6 +75,18 @@ func main() {
 			resp, _ := client.receive()
 			fmt.Println("server:", resp.Type)
 
+		case "login":
+			fmt.Print("name: ")
+			scanner.Scan()
+			name := scanner.Text()
+
+			client.send(protocol.Message{
+				Type:    protocol.MsgLogin,
+				Payload: protocol.LoginPayload{Name: name},
+			})
+			resp, _ := client.receive()
+			fmt.Printf("server: %v\n", resp.Payload)
+
 		case "quit", "exit":
 			client.send(protocol.Message{Type: protocol.MsgLogout})
 			fmt.Println("bye!")
